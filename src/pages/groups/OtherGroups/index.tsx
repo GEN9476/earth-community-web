@@ -35,7 +35,8 @@ const OtherGroups: FC<OtherGroupsProps> = ({ groups, isLoading, handleToggleModa
         {(!isLoading && !groups?.length) && Array.from({ length: initialGroupsAmount }).map((_, index) => (
           <EmptyGroupCard
             key={`empty-group-card-${index}`}
-            handleToggleModal={handleToggleModal}
+            message='Não há grupos até o momento, seja o primeiro a criar!'
+            handleClick={handleToggleModal}
           />
         ))}
         {isLoading && Array.from({ length: initialGroupsAmount }).map((_, index) => (
